@@ -1,0 +1,9 @@
+Soheilas walk-in website
+
+The layout and scroll pattern follow the Walk-In skill by MotionSites (MIT License):
+https://github.com/Motionsites-AI/claude-skill
+
+Fonts: Archivo, Instrument Serif and Inter from Google Fonts (SIL Open Font License).
+Scroll smoothing: Lenis (MIT), loaded from unpkg.
+
+Photos: Soheilas.
