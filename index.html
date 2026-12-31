@@ -48,7 +48,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn:hover{transform:translateY(-2px)}
 .btn.brass{background:var(--camel);color:var(--ink)}
 .btn.brass:hover{background:var(--camel-hi)}
-.btn.ghost{border:1px solid rgba(244,239,232,.6);color:var(--cream);background:rgba(20,17,14,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn.ghost{border:1px solid rgba(244,239,232,.6);color:var(--cream);background:rgba(20,17,14,.3)}
+.at-chair .btn.ghost{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .btn.ghost:hover{border-color:var(--cream);background:rgba(244,239,232,.12)}
 .btn.ink{background:var(--ink);color:var(--bone)}
 .btn.ink:hover{background:var(--mid)}
@@ -56,9 +57,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:calc(40*var(--u));padding:calc(26*var(--u)) calc(46*var(--u));color:var(--cream);transition:color .4s var(--ease);pointer-events:none}
 .nav>*{pointer-events:auto}
-.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(244,239,232,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(30,26,22,.08);opacity:0;transition:opacity .4s var(--ease)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(244,239,232,.92);box-shadow:0 1px 0 rgba(30,26,22,.08);opacity:0;transition:opacity .4s var(--ease)}
 .nav.light{color:var(--ink)}
-.nav.light::before{opacity:1}
+.nav.light::before{opacity:1;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .menu-open .nav::before{opacity:0}
 .menu-open .nav{color:var(--cream)}
 .burger{width:calc(32*var(--u));height:calc(22*var(--u));position:relative;flex:none}
@@ -331,7 +332,7 @@ function docTop(el) { let t = 0; for (let n = el; n; n = n.offsetParent) t += n.
 function layout() {
   VH = innerHeight;
   html.style.setProperty('--vh', VH + 'px');
-  WALK = Math.round(VH * 1.2);   // scroll distance of the walk: street, salon, chair
+  WALK = Math.round(VH * 2);   // scroll distance of the walk: street, salon, chair
   HOLD = Math.round(VH * .35);   // pause at the chair
   heroTrack.style.height = (WALK + HOLD + 2 * VH) + 'px';
   storyTop = docTop(sheet);
@@ -362,7 +363,7 @@ document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', 
 }));
 
 // scroll position -> the walk: street, then salon, then chair
-function render(y) {
+function render(y, realY) {
   const p = clamp(y / WALK);                // 0 on the street, 1 at the chair
   const a = smooth(clamp(p / .5));          // street -> salon
   const b = smooth(clamp((p - .5) / .5));   // salon -> chair
@@ -376,12 +377,12 @@ function render(y) {
   cue.style.visibility = p > .06 ? 'hidden' : '';
   stage.classList.toggle('at-chair', p >= .995 && y < WALK + HOLD + VH);
 
-  const sheetTop = storyTop - y;            // nav goes dark over the light sheet
+  const sheetTop = storyTop - realY;            // nav goes dark over the light sheet
   nav.classList.toggle('light', sheetTop < 40);
   mark.style.opacity = sheetTop < 40 ? 1 : clamp((p - .1) / .1).toFixed(3);
 
   cardTops.forEach((c, i) => {
-    const ct = c.top - y;
+    const ct = c.top - realY;
     const stagger = isMobile() ? (i % 2) * .08 : (i % 3) * .07;
     const q = eo3(clamp((VH - ct) / (VH * .6) - stagger));
     c.el.style.transform = 'translate3d(0,' + ((1 - q) * 120).toFixed(1) + 'px,0)';
@@ -398,13 +399,26 @@ let lastW = innerWidth;
 addEventListener('resize', () => {
   if (innerWidth !== lastW || Math.abs(innerHeight - VH) > 120) { lastW = innerWidth; layout(); }
 });
+// The walk follows the finger a moment later, and never moves faster than WALK per 1.5 s,
+// so a fast swipe glides through the three photos instead of flying past them.
+let shownY = null, lastFrame = 0;
 function frame(now) {
   if (lenis) lenis.raf(now);
-  render(lenis ? lenis.scroll : window.scrollY);
+  const target = lenis ? lenis.scroll : window.scrollY;
+  if (shownY === null) shownY = target;
+  const dt = Math.min(50, now - lastFrame) || 16;     // ms since last frame; same speed on 60 Hz and 120 Hz screens
+  lastFrame = now;
+  const follow = 1 - Math.pow(1 - .14, dt / 16.7);    // share of the gap closed this frame
+  const maxStep = WALK / 1500 * dt;                   // the most the walk may move this frame
+  shownY += Math.max(-maxStep, Math.min(maxStep, (target - shownY) * follow));
+  if (Math.abs(target - shownY) < .5) shownY = target;
+  render(shownY, target);
   requestAnimationFrame(frame);
 }
 layout();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+// decode the three photos before they are first shown, so the fade doesn't hitch
+stills.forEach(img => { if (img.decode) img.decode().catch(() => {}); });
 setTimeout(() => body.classList.add('loaded'), 1200);
 requestAnimationFrame(frame);
 </script>
