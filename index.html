@@ -142,6 +142,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card p{font-size:calc(18*var(--u));line-height:1.5;color:var(--cap)}
 .card .more{margin-top:auto;align-self:flex-start;padding-top:calc(14*var(--u));font-weight:700;font-size:calc(15*var(--u));letter-spacing:.04em;color:var(--ink);border-bottom:1px solid var(--camel);padding-bottom:calc(3*var(--u))}
 .card .more:hover{color:var(--camel-dk)}
+.card .from{font-weight:700;font-size:calc(17*var(--u));color:var(--ink);margin-top:calc(4*var(--u))}
+.all-prices{padding:calc(40*var(--u)) calc(46*var(--u)) calc(120*var(--u))}
 
 /* prices */
 .prices{padding:calc(140*var(--u)) calc(46*var(--u)) calc(120*var(--u))}
@@ -166,7 +168,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .map-link{display:block;width:max-content;margin-top:calc(26*var(--u));font-weight:700;font-size:calc(15*var(--u));letter-spacing:.04em;color:var(--ink);border-bottom:1px solid var(--camel);padding-bottom:calc(3*var(--u))}
 .find .btn{margin-top:calc(36*var(--u))}
 
-.foot{display:flex;justify-content:space-between;gap:calc(20*var(--u));padding:calc(28*var(--u)) calc(46*var(--u));background:var(--dark);color:var(--cream);font-size:calc(14*var(--u));letter-spacing:.04em}
+.foot{display:flex;flex-wrap:wrap;row-gap:calc(12*var(--u));justify-content:space-between;gap:calc(20*var(--u));padding:calc(28*var(--u)) calc(46*var(--u));background:var(--dark);color:var(--cream);font-size:calc(14*var(--u));letter-spacing:.04em}
+.foot a{text-decoration:underline;text-underline-offset:3px}
 
 @media (max-width:1023px){
   .story{grid-template-columns:1fr 1fr;gap:calc(56*var(--u));padding-top:calc(170*var(--u))}
@@ -216,6 +219,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .find .h{font-size:calc(44*var(--u))}
   .info div{grid-template-columns:1fr;gap:calc(4*var(--u));font-size:calc(17*var(--u))}
   .foot{padding:calc(24*var(--u)) calc(20*var(--u))}
+  .all-prices{padding:calc(20*var(--u)) calc(20*var(--u)) calc(90*var(--u))}
 }
 @media (prefers-reduced-motion:reduce){.cue svg{animation:none}}
 </style>
@@ -228,7 +232,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <a class="mark" id="mark" href="#top" data-go>Soheilas</a>
 </header>
 <div class="menu wide" id="menu" aria-hidden="true">
-  <nav><a href="#story" data-go>Om oss</a><a href="#services" data-go>Tjänster</a><a href="#prices" data-go>Priser</a><a href="#find" data-go>Hitta oss</a></nav>
+  <nav><a href="#story" data-go>Om oss</a><a href="#services" data-go>Tjänster</a><a href="priser.html">Priser</a><a href="#find" data-go>Hitta oss</a></nav>
 </div>
 
 <div class="hero-track" id="top">
@@ -252,7 +256,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </div>
     <div class="payoff" id="payoff">
       <p class="ready">Din stol är redo.</p>
-      <div class="btns"><a class="btn brass" data-book>Boka tid</a><a class="btn ghost" href="#prices" data-go>Se priser</a><a class="btn ghost" href="#story" data-go>Om oss</a></div>
+      <div class="btns"><a class="btn brass" data-book>Boka tid</a><a class="btn ghost" href="priser.html">Se priser</a><a class="btn ghost" href="#story" data-go>Om oss</a></div>
     </div>
   </div>
 </div>
@@ -271,67 +275,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <section class="services" id="services">
     <div class="sec-head"><h2 class="h rv">Tjänster</h2></div>
     <div class="svc-grid">
-      <article class="card"><span class="num">01</span><h3>Herrklippning</h3><p>Klippning för herr, skäggklippning och puts av skägg.</p><a class="more" data-book>Boka tid →</a></article>
-      <article class="card"><span class="num">02</span><h3>Damklippning</h3><p>Klippning för dam, även lång och tjockt hår.</p><a class="more" data-book>Boka tid →</a></article>
-      <article class="card"><span class="num">03</span><h3>Barnklippning</h3><p>Klippning för barn från 1 års ålder.</p><a class="more" data-book>Boka tid →</a></article>
-      <article class="card"><span class="num">04</span><h3>Färgning</h3><p>Hårfärgning, slingor och utväxtfärgning, med eller utan klippning.</p><a class="more" data-book>Boka tid →</a></article>
-      <article class="card"><span class="num">05</span><h3>Hårförlängning</h3><p>Hårförlängning. Du kan boka en konsultation först.</p><a class="more" data-book>Boka tid →</a></article>
-      <article class="card"><span class="num">06</span><h3>Make up</h3><p>Dagsmakeup, kvällsmakeup och brudmakeup.</p><a class="more" data-book>Boka tid →</a></article>
+      <article class="card"><span class="num">01</span><h3>Herrklippning</h3><p>Klippning för herr, skäggklippning och puts av skägg.</p><p class="from">Från 550 kr</p><a class="more" data-book>Boka tid →</a></article>
+      <article class="card"><span class="num">02</span><h3>Damklippning</h3><p>Klippning för dam, även lång och tjockt hår.</p><p class="from">Från 600 kr</p><a class="more" data-book>Boka tid →</a></article>
+      <article class="card"><span class="num">03</span><h3>Barnklippning</h3><p>Klippning för barn från 1 års ålder.</p><p class="from">Från 400 kr</p><a class="more" data-book>Boka tid →</a></article>
+      <article class="card"><span class="num">04</span><h3>Färgning</h3><p>Hårfärgning, slingor och utväxtfärgning, med eller utan klippning.</p><p class="from">Från 1 750 kr</p><a class="more" data-book>Boka tid →</a></article>
+      <article class="card"><span class="num">05</span><h3>Hårförlängning</h3><p>Hårförlängning. Du kan boka en konsultation först.</p><p class="from">Från 500 kr</p><a class="more" data-book>Boka tid →</a></article>
+      <article class="card"><span class="num">06</span><h3>Make up</h3><p>Dagsmakeup, kvällsmakeup och brudmakeup.</p><p class="from">Från 600 kr</p><a class="more" data-book>Boka tid →</a></article>
     </div>
   </section>
 
-  <section class="prices" id="prices">
-    <div class="sec-head"><h2 class="h rv">Priser</h2><a class="btn ink rv" style="--d:.1s" data-book>Boka tid</a></div>
-    <div class="price-grid">
-      <div class="pgroup rv">
-        <h3>Herrklippning</h3>
-        <ul class="pricelist">
-          <li><span>Standard</span><b>550&nbsp;–&nbsp;650 kr</b></li>
-          <li><span>Med puts av skägg</span><b>från 700 kr</b></li>
-          <li><span>Skäggklippning</span><b>350 kr</b></li>
-          <li><span>Luggklippning</span><b>250 kr</b></li>
-        </ul>
-      </div>
-      <div class="pgroup rv">
-        <h3>Damklippning</h3>
-        <ul class="pricelist">
-          <li><span>Standard</span><b>från 600 kr</b></li>
-          <li><span>Lång eller tjockt hår</span><b>från 800 kr</b></li>
-        </ul>
-      </div>
-      <div class="pgroup rv">
-        <h3>Barnklippning</h3>
-        <ul class="pricelist">
-          <li><span>1–2 år</span><b>från 400 kr</b></li>
-          <li><span>3–7 år</span><b>från 480 kr</b></li>
-        </ul>
-      </div>
-      <div class="pgroup rv">
-        <h3>Färgning</h3>
-        <ul class="pricelist">
-          <li><span>Färg med klippning, kort hår</span><b>från 2&nbsp;050 kr</b></li>
-          <li><span>Slingor med klippning, kort hår</span><b>från 2&nbsp;200 kr</b></li>
-          <li><span>Färg utan klippning, kort hår</span><b>från 1&nbsp;750 kr</b></li>
-        </ul>
-      </div>
-      <div class="pgroup rv">
-        <h3>Hårförlängning</h3>
-        <ul class="pricelist">
-          <li><span>Hårförlängning</span><b>från 6&nbsp;000 kr</b></li>
-          <li><span>Konsultation, 15 min</span><b>500 kr</b></li>
-        </ul>
-      </div>
-      <div class="pgroup rv">
-        <h3>Make up</h3>
-        <ul class="pricelist">
-          <li><span>Dags sminkning</span><b>från 600 kr</b></li>
-          <li><span>Kvälls make-up</span><b>1&nbsp;200 kr</b></li>
-          <li><span>Brud make-up</span><b>2&nbsp;000 kr</b></li>
-        </ul>
-      </div>
-    </div>
-    <p class="price-note rv">"Från" betyder startpris. Vi erbjuder även Head Spa, permanent, keratin, nyansering, ögonfransar, lashlift, uppsättning och mer. Hela prislistan finns på <a href="https://www.bokadirekt.se/places/-soheilas-ab-50266" target="_blank" rel="noopener" data-book>Bokadirekt</a>.</p>
-  </section>
+  <div class="all-prices"><a class="btn ink" href="priser.html">Se alla priser</a></div>
 
   <section class="find" id="find">
     <div class="find-img rv"><img src="storefront.jpg" alt="Soheilas entré i The Box, Hansa City, Kalmar" loading="lazy"></div>
@@ -350,12 +303,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </section>
 </main>
 
-<footer class="foot"><span>Soheilas</span><span>© 2026 · The Box, Hansa City, Kalmar</span></footer>
+<footer class="foot"><span>Soheilas</span><span>© 2026 · The Box, Hansa City, Kalmar</span><span class="social">Följ oss: <a href="https://www.instagram.com/atsoheilasab?avpt=dDBzZzBxeXNmODBn" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1Dd1vF49Xy/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></span></footer>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-// The booking link. Change it here if it ever changes; every "Boka tid" button uses it.
-const BOOKING_URL = 'https://www.bokadirekt.se/places/-soheilas-ab-50266';
+// Every "Boka tid" button on this page opens the price list, where each service has its own booking button.
+const PRICE_PAGE = 'priser.html';
 
 const $ = id => document.getElementById(id);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -365,7 +318,7 @@ const html = document.documentElement, body = document.body;
 const isMobile = () => innerWidth < 768;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
-document.querySelectorAll('[data-book]').forEach(a => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
+document.querySelectorAll('[data-book]').forEach(a => { a.href = PRICE_PAGE; });
 
 const heroTrack = $('top'), stage = $('stage'), stillsEl = $('stills');
 const stills = [...document.querySelectorAll('.still')];

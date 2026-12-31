@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priser · Soheilas</title>
+<meta name="description" content="Alla priser hos Soheilas frisörsalong i Kalmar. Boka direkt på Bokadirekt.">
+<meta name="theme-color" content="#F4EFE8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E1A16;--body:#2F2A24;--muted:#6B6258;--camel:#B8966A;--camel-dk:#7A5C32;--bone:#F4EFE8;--paper:#FBF8F3;--line:rgba(30,26,22,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{background:var(--bone);scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit}
+:focus-visible{outline:2px solid var(--camel);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.display{font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:900;text-transform:uppercase}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.mark{font-size:17px;letter-spacing:.14em}
+.book-top{display:inline-flex;align-items:center;padding:11px 16px;background:var(--ink);color:var(--bone);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.intro{padding:36px 0 24px}
+.intro h1{font-size:46px;line-height:.92;letter-spacing:-.01em}
+.intro p{margin-top:14px;font-size:16px;line-height:1.5;color:var(--body)}
+.intro .count{font-weight:600;color:var(--camel-dk)}
+.search{display:block;width:100%;margin-top:22px;padding:15px 16px;border:1px solid var(--line);border-radius:4px;background:var(--paper);font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none}
+.search::placeholder{color:var(--muted)}
+.search:focus{outline:2px solid var(--camel);outline-offset:1px}
+.tools{display:flex;gap:10px;margin-top:12px}
+.tool{padding:10px 14px;border:1px solid var(--ink);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tool:hover{background:var(--ink);color:var(--bone)}
+
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;margin:0 -20px;padding:12px 20px;background:var(--bone);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:14px;font-weight:600;white-space:nowrap}
+.chips a:hover{border-color:var(--ink)}
+
+.cat{scroll-margin-top:70px;border-bottom:1px solid var(--line)}
+.cat-head{width:100%;display:flex;align-items:center;gap:12px;padding:20px 0;text-align:left}
+.cat-head:hover .cat-name{color:var(--camel-dk)}
+.cat-name{flex:1;min-width:0;font-size:20px;line-height:1.1;overflow-wrap:anywhere;transition:color .3s}
+.cat-count{flex:none;font-size:14px;font-weight:600;color:var(--camel-dk)}
+.chev{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--paper);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.chev svg{width:14px;height:14px}
+.cat-head[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.cat-body{padding:0 0 14px}
+.svc{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.svc-info{flex:1;min-width:0}
+.svc-name{display:block;font-size:16px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.svc-meta{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.svc-right{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.svc-price{font-size:15px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.book{display:inline-flex;align-items:center;justify-content:center;min-width:88px;padding:9px 14px;background:var(--ink);color:var(--bone);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:background .3s}
+.book:hover{background:var(--body)}
+
+.empty{padding:32px 0;font-size:16px;color:var(--body)}
+.note{margin-top:28px;font-size:14px;line-height:1.55;color:var(--body)}
+.foot{margin-top:40px;padding:28px 0 44px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--body)}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:600px){.intro h1{font-size:64px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark display" href="index.html">Soheilas</a>
+  <a class="book-top" href="https://www.bokadirekt.se/places/-soheilas-ab-50266" target="_blank" rel="noopener">Boka tid</a>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1 class="display">Priser</h1>
+    <p>Tryck på en kategori för att se alla behandlingar. Tryck på Boka för att boka just den behandlingen.</p>
+    <p>Fr. betyder från-pris, alltså startpriset för behandlingen.</p>
+    <p class="count" id="count"></p>
+    <label class="sr" for="q">Sök behandling</label>
+    <input id="q" class="search" type="search" placeholder="Sök behandling, t.ex. färg" autocomplete="off">
+    <div class="tools">
+      <button class="tool" id="openAll" type="button">Öppna alla</button>
+      <button class="tool" id="closeAll" type="button">Stäng alla</button>
+    </div>
+  </section>
+
+  <nav class="chips" id="chips" aria-label="Kategorier"></nav>
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>Inga behandlingar matchar din sökning.</p>
+
+  <p class="note">Priserna är samma som på Bokadirekt. Ändringar kan förekomma, så kontrollera priset när du bokar.</p>
+  <footer class="foot">
+    <span>Soheilas · The Box, Hansa City, Kalmar</span>
+    <span>Telefon <a href="tel:+4648029888">0480-29888</a></span>
+    <span>Följ oss: <a href="https://www.instagram.com/atsoheilasab?avpt=dDBzZzBxeXNmODBn" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1Dd1vF49Xy/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></span>
+    <a href="index.html">Tillbaka till startsidan</a>
+  </footer>
+</main>
+
+<script>
+const BOOKING_URL = 'https://www.bokadirekt.se/places/-soheilas-ab-50266';
+const BOOK = id => `https://www.bokadirekt.se/boka/-soheilas-ab-50266/valj-utovare?ss=${id}`;
+
+// One line per service: [name, price, duration, Bokadirekt service id].
+// The id is the number after ss= in the service's booking link.
+// Leave the id empty ('') and its Boka button goes to the general Bokadirekt page.
+const CATEGORIES = [
+  { name: 'Klippning', items: [
+    ['Herrklippning Standard', '550–650 kr', '', '2029984'],
+    ['Herrklippning inkl. puts av skägg', 'Fr. 700 kr', '', '2035007'],
+    ['Herrklippning Extra hårbottenmassage', '700–800 kr', '', '2035006'],
+    ['Luggklippning', '250 kr', '10 min', '2029985'],
+    ['Skäggklippning', '350 kr', '20 min', '2031965'],
+    ['Skäggtrimning', '300 kr', '15 min', '2031964'],
+    ['Damklippning Standard', 'Fr. 600 kr', '', '2029931'],
+    ['Damklippning Lång/Tjockt hår', 'Fr. 800 kr', '60 min', '3481536'],
+    ['Damklippning Extra hårbottenmassage', 'Fr. 800 kr', '', '2035005'],
+    ['Barnklippning 1–2 år', 'Fr. 400 kr', '', '2029987'],
+    ['Barnklippning 3–7 år', 'Fr. 480 kr', '30 min', '3308408'],
+    ['Kérastase K-Scan, personlig hår- och hårbottenanalys', '500 kr', '20 min', '3532561'],
+  ]},
+  { name: 'Färg med klipp', items: [
+    ['Färg med klipp, kort hår', 'Fr. 2 050 kr', '120 min', '2029991'],
+    ['Färg med klipp, mellanlångt hår', 'Fr. 2 350 kr', '130 min', '2029994'],
+    ['Färg med klipp, långt hår', 'Fr. 2 650 kr', '150 min', '2029995'],
+    ['Färg med klipp, extra långt hår', 'Fr. 2 950 kr', '170 min', '2029997'],
+  ]},
+  { name: 'Färg utan klipp', items: [
+    ['Färg utan klipp, kort hår', 'Fr. 1 750 kr', '', '2030003'],
+    ['Färg utan klipp, mellanlångt hår', 'Fr. 2 050 kr', '120 min', '2030016'],
+    ['Färg utan klipp, långt hår', 'Fr. 2 350 kr', '140 min', '2030018'],
+    ['Färg utan klipp, extra långt hår', 'Fr. 2 550 kr', '150 min', '2034798'],
+  ]},
+  { name: 'Slingor med klipp', items: [
+    ['Slingor med klipp, kort hår', 'Fr. 2 200 kr', '130 min', '2030025'],
+    ['Slingor med klipp, mellanlångt hår', 'Fr. 2 650 kr', '150 min', '2030027'],
+    ['Slingor med klipp, långt hår', 'Fr. 3 000 kr', '180 min', '2030029'],
+    ['Slingor med klipp, extra långt hår', 'Fr. 3 300 kr', '200 min', '2034795'],
+  ]},
+  { name: 'Slingor utan klipp', items: [
+    ['Slingor utan klipp, kort hår', 'Fr. 1 750 kr', '100 min', '2030030'],
+    ['Slingor utan klipp, mellanlångt hår', 'Fr. 2 290 kr', '135 min', '2030032'],
+    ['Slingor utan klipp, långt hår', 'Fr. 2 550 kr', '150 min', '2030033'],
+    ['Slingor utan klipp, extra långt hår', 'Fr. 2 850 kr', '', '2034797'],
+  ]},
+  { name: 'Färg och slingor med klipp', items: [
+    ['Färg och slingor med klipp, kort hår', 'Fr. 2 500 kr', '', '2030020'],
+    ['Färg och slingor med klipp, mellanlångt hår', 'Fr. 2 850 kr', '170 min', '2030021'],
+    ['Färg och slingor med klipp, långt hår', 'Fr. 3 200 kr', '180 min', '2030022'],
+    ['Färg och slingor med klipp, extra långt hår', 'Fr. 3 500 kr', '210 min', '2034779'],
+  ]},
+  { name: 'Färg och slingor utan klipp', items: [
+    ['Färg och slingor utan klipp, kort hår', 'Fr. 2 050 kr', '', '2034782'],
+    ['Färg och slingor utan klipp, mellanlångt hår', 'Fr. 2 400 kr', '', '2034783'],
+    ['Färg och slingor utan klipp, långt hår', 'Fr. 2 750 kr', '', '2034787'],
+    ['Färg och slingor utan klipp, extra långt hår', 'Fr. 3 050 kr', '', '2034789'],
+  ]},
+  { name: 'Utväxtfärgning', items: [
+    ['Utväxtfärgning', 'Fr. 1 570 kr', '', '2030002'],
+    ['Utväxtfärgning med klippning', 'Fr. 1 970 kr', '', '2030000'],
+  ]},
+  { name: 'Keratin', items: [
+    ['Keratin behandling utan klippning, kort hår', '2 500 kr', '120 min', '2031935'],
+    ['Keratin behandling utan klippning, mellanlångt hår', '3 000 kr', '180 min', '2031937'],
+    ['Keratin behandling utan klippning, långt hår', '3 500 kr', '210 min', '2031939'],
+  ]},
+  { name: 'Permanent', items: [
+    ['Halv permanent, kort hår', 'Fr. 1 650 kr', '90 min', '2031915'],
+    ['Permanent, kort hår', 'Fr. 1 950 kr', '90 min', '3541064'],
+    ['Permanent, mellanlångt hår', 'Fr. 2 090 kr', '120 min', '2031921'],
+    ['Permanent, långt hår', 'Fr. 2 390 kr', '140 min', '2031926'],
+    ['Permanent, extra långt hår', 'Fr. 2 750 kr', '160 min', '2034998'],
+  ]},
+  { name: 'Nyansering', items: [
+    ['Fusio-Dose behandling', 'Fr. 600 kr', '45 min', '3302008'],
+    ['Hårkur', '600 kr', '45 min', '2191865'],
+    ['Nyansering i samband med klippning', 'Fr. 1 000 kr', '75 min', '3170396'],
+    ['Nyansering fristående', '1 200 kr', '30 min', '3202407'],
+  ]},
+  { name: 'Make up', items: [
+    ['Dags sminkning', 'Fr. 600 kr', '', '2030040'],
+    ['Kvälls make-up', '1 200 kr', '60 min', '2031896'],
+    ['Brud make-up', '2 000 kr', '', '2031899'],
+  ]},
+  { name: 'Uppsättning', items: [
+    ['Uppsättningsplanering', '500 kr', '15 min', '2030038'],
+    ['Uppsättning', 'Fr. 1 700 kr', '', '2032608'],
+    ['Bröllopsuppsättning', 'Fr. 2 500 kr', '', '2030036'],
+  ]},
+  { name: 'Hårförlängning', items: [
+    ['Hårförlängning konsultation', '500 kr', '15 min', '2031905'],
+    ['Hårförlängning', 'Fr. 6 000 kr', '', '2031904'],
+  ]},
+  { name: 'Ögonfransar och ögonbryn', items: [
+    ['Färgning av ögonfransar, ögonbryn samt plockning', '500 kr', '40 min', '2031946'],
+    ['Färg och plockning av ögonbryn', 'Fr. 400 kr', '', '2031944'],
+    ['Ögonfransfärgning', '350 kr', '15 min', '2031942'],
+    ['Färgning ögonbryn', '250 kr', '', '2031949'],
+    ['Ögonbrynsplock', 'Fr. 300 kr', '20 min', '2031953'],
+  ]},
+  { name: 'Lashlift och browlift', items: [
+    ['Kombo lashlift & browlift inkl. färg & form', '1 350 kr', '90 min', '3069999'],
+    ['Lash lift ink: färg & keratin', '750 kr', '60 min', '3069876'],
+    ['Lashlift utan färg', '650 kr', '50 min', '3069997'],
+    ['Browlift inkl. färg & form', '650 kr', '45 min', '3069998'],
+  ]},
+  { name: 'Vaxning', items: [
+    ['Vaxning halva ben inkl. knä', '500 kr', '40 min', '3070006'],
+    ['Vaxning armhålor', '300 kr', '20 min', '3070009'],
+    ['Vaxning överläpp och haka', '300 kr', '15 min', '3070008'],
+  ]},
+  { name: 'Trådning', items: [
+    ['Trådning fullface', 'Fr. 600 kr', '40 min', '2031947'],
+    ['Trådning överläpp', 'Fr. 200 kr', '', '2031952'],
+  ]},
+  { name: 'Head Spa', items: [
+    ['Head Spa + axel & ansiktsmassage', '1 000 kr', '45 min', '3337417'],
+    ['Head Spa Deluxe, hår, axel & ansiktsmassage', '2 000 kr', '75 min', '3337420'],
+    ['Head Spa Deluxe Total återhämtning, hår, axel & ansiktsmassage', '2 500 kr', '90 min', '3337428'],
+    ['Head-spa: huvud, nacke & axlar, avslappningsmassage', '1 500 kr', '60 min', '3337450'],
+  ]},
+  { name: 'Öronhåltagning', items: [
+    ['Öronhåltagning, 1 st', '329 kr', '10 min', '2031958'],
+    ['Öronhåltagning, 2 st', '489 kr', '10 min', '3218803'],
+  ]},
+  { name: 'Piercing', items: [
+    ['Näspiercing', '500 kr', '15 min', '2031969'],
+  ]},
+  { name: 'Tvätt och fön', items: [
+    ['Tvätt och fön', 'Fr. 650 kr', '', '2030034'],
+  ]},
+  { name: 'Styling', items: [
+    ['Styling', 'Fr. 1 700 kr', '', '2031901'],
+  ]},
+];
+
+const CHEV = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const list = document.getElementById('list');
+const chips = document.getElementById('chips');
+const search = document.getElementById('q');
+const empty = document.getElementById('empty');
+
+let total = 0;
+CATEGORIES.forEach((cat, i) => {
+  const id = 'kat' + i;
+  total += cat.items.length;
+  chips.insertAdjacentHTML('beforeend', `<a href="#${id}">${esc(cat.name)}</a>`);
+  const rows = cat.items.map(([name, price, min, serviceId]) => {
+    const url = serviceId ? BOOK(serviceId) : BOOKING_URL;
+    return `
+    <div class="svc">
+      <div class="svc-info">
+        <span class="svc-name">${esc(name)}</span>
+        ${min ? `<span class="svc-meta">${esc(min)}</span>` : ''}
+      </div>
+      <div class="svc-right">
+        <span class="svc-price">${esc(price)}</span>
+        <a class="book" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Boka ${esc(name)}">Boka</a>
+      </div>
+    </div>`;
+  }).join('');
+  list.insertAdjacentHTML('beforeend', `
+    <section class="cat" id="${id}">
+      <button class="cat-head" type="button" aria-expanded="false" aria-controls="${id}-body">
+        <span class="cat-name display">${esc(cat.name)}</span>
+        <span class="cat-count">${cat.items.length}</span>
+        <span class="chev">${CHEV}</span>
+      </button>
+      <div class="cat-body" id="${id}-body" hidden>${rows}</div>
+    </section>`);
+});
+document.getElementById('count').textContent = `${total} behandlingar i ${CATEGORIES.length} kategorier`;
+
+function setOpen(sec, open) {
+  sec.querySelector('.cat-head').setAttribute('aria-expanded', String(open));
+  sec.querySelector('.cat-body').hidden = !open;
+}
+list.addEventListener('click', e => {
+  const head = e.target.closest('.cat-head');
+  if (head) setOpen(head.parentElement, head.getAttribute('aria-expanded') !== 'true');
+});
+chips.addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (a) setOpen(document.querySelector(a.getAttribute('href')), true);
+});
+document.getElementById('openAll').addEventListener('click', () =>
+  document.querySelectorAll('.cat').forEach(s => { if (!s.hidden) setOpen(s, true); }));
+document.getElementById('closeAll').addEventListener('click', () =>
+  document.querySelectorAll('.cat').forEach(s => setOpen(s, false)));
+
+search.addEventListener('input', () => {
+  const term = search.value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('.cat').forEach((sec, i) => {
+    const catHit = sec.querySelector('.cat-name').textContent.toLowerCase().includes(term);
+    let hits = 0;
+    sec.querySelectorAll('.svc').forEach(row => {
+      const ok = !term || catHit || row.querySelector('.svc-name').textContent.toLowerCase().includes(term);
+      row.hidden = !ok;
+      if (ok) hits++;
+    });
+    sec.hidden = hits === 0;
+    chips.children[i].hidden = hits === 0;
+    if (term && hits) setOpen(sec, true);
+    if (hits) shown++;
+  });
+  empty.hidden = shown > 0;
+});
+</script>
+</body>
+</html>
