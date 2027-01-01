@@ -18,30 +18,37 @@
   "telephone": "+4648029888",
   "address": { "@type": "PostalAddress", "addressLocality": "Kalmar", "addressCountry": "SE" },
   "openingHours": ["Mo-Fr 10:00-19:00", "Sa-Su 10:00-17:00"],
-  "sameAs": ["https://www.bokadirekt.se/places/-soheilas-ab-50266"]
+  "sameAs": [
+    "https://www.bokadirekt.se/places/-soheilas-ab-50266",
+    "https://www.instagram.com/atsoheilasab/",
+    "https://www.facebook.com/SoheilaBringander/"
+  ]
 }
 </script>
 <style>
 :root{
   --u:calc(100vw / 1440);
+  --navh:calc(76*var(--u));
+  --padx:calc(46*var(--u));
   --ink:#1E1A16; --dark:#14110E; --mid:#3A3128;
   --camel:#B8966A; --camel-hi:#D9BC8F; --camel-dk:#7A5C32;
   --bone:#F4EFE8; --cream:#F4EFE8; --paper:#FBF8F3;
-  --body:#2F2A24; --cap:#3A342D;
+  --body:#2F2A24; --cap:#3A342D; --muted:#6B6258; --soft:#CFC6B8;
+  --line:rgba(30,26,22,.14);
   --ease:cubic-bezier(.22,1,.36,1);
 }
 @media (max-width:1023px){:root{--u:calc(100vw / 1000)}}
-@media (max-width:767px){:root{--u:calc(100vw / 420)}}
+@media (max-width:767px){:root{--u:calc(100vw / 420);--navh:calc(64*var(--u));--padx:calc(20*var(--u))}}
 
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{background:var(--dark)}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{background:var(--dark);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none;cursor:pointer}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .wide{font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;text-transform:uppercase}
 :focus-visible{outline:2px solid var(--camel-hi);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:700;text-transform:uppercase;font-size:calc(13*var(--u));letter-spacing:.06em;padding:calc(16*var(--u)) calc(26*var(--u));line-height:1;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),transform .35s var(--ease)}
@@ -54,34 +61,41 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .btn.ink{background:var(--ink);color:var(--bone)}
 .btn.ink:hover{background:var(--mid)}
 
-/* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:calc(40*var(--u));padding:calc(26*var(--u)) calc(46*var(--u));color:var(--cream);transition:color .4s var(--ease);pointer-events:none}
+/* top bar */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--navh);display:flex;align-items:center;gap:calc(40*var(--u));padding:0 var(--padx);color:var(--cream);transition:color .4s var(--ease);pointer-events:none}
 .nav>*{pointer-events:auto}
 .nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(244,239,232,.92);box-shadow:0 1px 0 rgba(30,26,22,.08);opacity:0;transition:opacity .4s var(--ease)}
 .nav.light{color:var(--ink)}
 .nav.light::before{opacity:1;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.menu-open .nav::before{opacity:0}
-.menu-open .nav{color:var(--cream)}
-.burger{width:calc(32*var(--u));height:calc(22*var(--u));position:relative;flex:none}
-.burger i{position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .45s var(--ease),opacity .3s}
+.burger{width:calc(32*var(--u));height:calc(22*var(--u));position:relative;flex:none;transition:opacity .3s var(--ease)}
+.burger i{position:absolute;left:0;right:0;height:2px;background:currentColor}
 .burger i:nth-child(1){top:0}.burger i:nth-child(2){top:50%;margin-top:-1px}.burger i:nth-child(3){bottom:0}
-.menu-open .burger i:nth-child(1){transform:translateY(calc(10*var(--u))) rotate(45deg)}
-.menu-open .burger i:nth-child(2){opacity:0}
-.menu-open .burger i:nth-child(3){transform:translateY(calc(-10*var(--u))) rotate(-45deg)}
+.menu-open .burger{opacity:0;pointer-events:none}
 .nav-book{font-weight:700;font-size:calc(16*var(--u));letter-spacing:.05em}
 .mark{margin-left:auto;opacity:0;font-weight:800;font-size:calc(19*var(--u));letter-spacing:.14em;color:var(--camel-hi);transition:color .4s var(--ease)}
 .nav.light .mark{color:var(--ink)}
-.menu-open .nav .mark{color:var(--camel-hi);opacity:1!important}
 
-.menu{position:fixed;inset:0;z-index:40;background:var(--dark);display:flex;align-items:center;padding:0 calc(46*var(--u));clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease)}
-.menu-open .menu{clip-path:inset(0 0 0 0)}
-.menu nav{display:flex;flex-direction:column;gap:calc(6*var(--u))}
-.menu a{font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;text-transform:uppercase;font-weight:900;font-size:calc(96*var(--u));line-height:.95;color:var(--cream);transform:translateY(40%);opacity:0;transition:transform .8s var(--ease),opacity .6s var(--ease),color .3s}
-.menu a:hover{color:var(--camel-hi)}
-.menu-open .menu a{transform:none;opacity:1}
-.menu-open .menu a:nth-child(2){transition-delay:.06s}
-.menu-open .menu a:nth-child(3){transition-delay:.12s}
-.menu-open .menu a:nth-child(4){transition-delay:.18s}
+/* side menu */
+.scrim{position:fixed;inset:0;z-index:55;background:rgba(14,11,8,.6);opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s;touch-action:none}
+.menu-open .scrim{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;bottom:0;left:0;z-index:60;width:min(82vw,calc(360*var(--u)));display:flex;flex-direction:column;padding:calc(var(--navh) + 30*var(--u)) var(--padx) calc(40*var(--u));background:var(--dark);color:var(--cream);transform:translateX(-104%);visibility:hidden;transition:transform .6s var(--ease),visibility 0s linear .6s;touch-action:none;overflow:hidden}
+.menu-open .drawer{transform:none;visibility:visible;transition:transform .6s var(--ease),visibility 0s}
+.drawer-x{position:absolute;top:calc((var(--navh) - 22*var(--u)) / 2);left:var(--padx);width:calc(32*var(--u));height:calc(22*var(--u))}
+.drawer-x i{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:currentColor}
+.drawer-x i:first-child{transform:rotate(45deg)}
+.drawer-x i:last-child{transform:rotate(-45deg)}
+.drawer-nav{display:flex;flex-direction:column;border-top:1px solid rgba(244,239,232,.14)}
+.drawer-nav a{padding:calc(17*var(--u)) 0;border-bottom:1px solid rgba(244,239,232,.14);font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:900;text-transform:uppercase;font-size:calc(30*var(--u));line-height:1;transition:color .3s}
+.drawer-nav a:hover{color:var(--camel-hi)}
+.drawer-social{margin-top:auto;padding-top:calc(32*var(--u))}
+
+/* social buttons: rectangles with rounded corners */
+.social-row{display:flex;flex-wrap:wrap;gap:calc(10*var(--u))}
+.social{display:inline-flex;align-items:center;justify-content:center;gap:calc(10*var(--u));padding:calc(15*var(--u)) calc(20*var(--u));border-radius:calc(10*var(--u));background:var(--ink);color:var(--bone);font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:700;text-transform:uppercase;font-size:calc(13*var(--u));letter-spacing:.06em;line-height:1;transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease)}
+.social:hover{background:var(--mid);transform:translateY(-2px)}
+.social svg{width:calc(19*var(--u));height:calc(19*var(--u));flex:none}
+.social.light{background:var(--camel);color:var(--ink)}
+.social.light:hover{background:var(--camel-hi)}
 
 /* hero: the walk, made from the salon's own photos */
 .hero-track{position:relative;z-index:1}
@@ -116,61 +130,61 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .rv.in{opacity:1;transform:none}
 
 /* light sheet */
-.sheet{position:relative;z-index:2;background:var(--bone);margin-top:calc(-1*var(--vh,100vh))}
+.sheet{position:relative;z-index:2;background:var(--bone)}
 .label{font-family:'Instrument Serif',serif;font-style:italic;font-size:calc(32*var(--u));line-height:1;color:var(--ink)}
 .h{font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.92;color:var(--ink);overflow-wrap:break-word}
-.body{font-size:calc(19*var(--u));line-height:1.5;color:var(--body);max-width:calc(520*var(--u))}
+/* text style A: a serif lead, then Inter */
+.lead{font-family:'Instrument Serif',serif;font-size:calc(28*var(--u));line-height:1.28;color:var(--ink);max-width:calc(620*var(--u));margin-bottom:calc(16*var(--u))}
+.text{font-size:calc(17*var(--u));line-height:1.7;color:var(--body);max-width:calc(620*var(--u))}
 
 /* story */
 .story{display:grid;grid-template-columns:calc(560*var(--u)) 1fr;gap:calc(96*var(--u));padding:calc(150*var(--u)) calc(34*var(--u)) 0 calc(66*var(--u))}
 /* grid items may shrink, so one long heading word can never push the page wider than the screen */
-.story>*,.svc-grid>*,.price-grid>*,.find>*{min-width:0}
+.story>*,.svc-grid>*,.find>*{min-width:0}
 .story .h{font-size:calc(60*var(--u));margin:calc(40*var(--u)) 0 calc(36*var(--u))}
 .story .btn{margin-top:calc(40*var(--u))}
 .story-card{position:relative;aspect-ratio:1532/1248;overflow:hidden;background:#d9cfc2;align-self:start}
 .story-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-/* shared section header */
+/* services */
 .sec-head{display:flex;align-items:center;justify-content:space-between;gap:calc(24*var(--u));margin-bottom:calc(48*var(--u))}
 .sec-head .h{font-size:calc(66*var(--u));white-space:nowrap}
-
-/* services */
 .services{padding:calc(130*var(--u)) calc(46*var(--u)) 0}
 .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(18*var(--u))}
 .card{will-change:transform;display:flex;flex-direction:column;gap:calc(12*var(--u));padding:calc(34*var(--u)) calc(30*var(--u)) calc(28*var(--u));background:var(--paper);border:1px solid rgba(30,26,22,.12);border-radius:calc(4*var(--u))}
 .card .num{font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:900;font-size:calc(15*var(--u));letter-spacing:.12em;color:var(--camel-dk)}
 .card h3{font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:900;text-transform:uppercase;font-size:calc(28*var(--u));line-height:1;letter-spacing:-.005em;color:var(--ink);margin-top:calc(6*var(--u))}
-.card p{font-size:calc(18*var(--u));line-height:1.5;color:var(--cap)}
+.card p{font-size:calc(17*var(--u));line-height:1.7;color:var(--body)}
+.card .from{font-weight:700;font-size:calc(17*var(--u));line-height:1.3;color:var(--ink);margin-top:calc(4*var(--u))}
 .card .more{margin-top:auto;align-self:flex-start;padding-top:calc(14*var(--u));font-weight:700;font-size:calc(15*var(--u));letter-spacing:.04em;color:var(--ink);border-bottom:1px solid var(--camel);padding-bottom:calc(3*var(--u))}
 .card .more:hover{color:var(--camel-dk)}
-.card .from{font-weight:700;font-size:calc(17*var(--u));color:var(--ink);margin-top:calc(4*var(--u))}
 .all-prices{padding:calc(40*var(--u)) calc(46*var(--u)) calc(120*var(--u))}
 
-/* prices */
-.prices{padding:calc(140*var(--u)) calc(46*var(--u)) calc(120*var(--u))}
-.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:calc(64*var(--u)) calc(72*var(--u))}
-.pgroup h3{font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:900;text-transform:uppercase;font-size:calc(24*var(--u));line-height:1;color:var(--ink);margin-bottom:calc(16*var(--u))}
-.pricelist{list-style:none;border-top:1px solid rgba(30,26,22,.2)}
-.pricelist li{display:flex;justify-content:space-between;align-items:baseline;gap:calc(20*var(--u));padding:calc(16*var(--u)) 0;border-bottom:1px solid rgba(30,26,22,.2);font-size:calc(19*var(--u));color:var(--body);font-variant-numeric:tabular-nums}
-.pricelist b{font-weight:600;color:var(--ink);white-space:nowrap;text-align:right}
-.price-note{margin-top:calc(64*var(--u));max-width:calc(760*var(--u));font-size:calc(18*var(--u));line-height:1.5;color:var(--cap)}
-.price-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-
 /* find us */
-.find{display:grid;grid-template-columns:1fr 1fr;gap:calc(64*var(--u));align-items:center;padding:0 calc(46*var(--u)) calc(120*var(--u))}
+.find{display:grid;grid-template-columns:1fr 1fr;gap:calc(64*var(--u));align-items:start;padding:0 calc(46*var(--u)) calc(120*var(--u))}
 .find-img{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:calc(4*var(--u))}
 .find-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 18%}
-.find .h{font-size:calc(64*var(--u));margin:calc(28*var(--u)) 0}
-.find .body{margin-bottom:calc(14*var(--u))}
-.info{margin-top:calc(30*var(--u));border-top:1px solid rgba(30,26,22,.2)}
-.info div{display:grid;grid-template-columns:calc(190*var(--u)) 1fr;gap:calc(16*var(--u));padding:calc(18*var(--u)) 0;border-bottom:1px solid rgba(30,26,22,.2);font-size:calc(19*var(--u));color:var(--body);line-height:1.45}
-.info dt{font-weight:600;color:var(--ink)}
+.find .h{font-size:calc(64*var(--u));margin:calc(28*var(--u)) 0 calc(32*var(--u))}
+.find .lead{margin-bottom:calc(34*var(--u))}
+.map{position:relative;isolation:isolate;height:calc(400*var(--u));border-radius:calc(4*var(--u));overflow:hidden;border:1px solid var(--line);background:#e7e0d3}
+.map .leaflet-container{font-family:'Inter',system-ui,sans-serif}
+.map-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(20*var(--u));text-align:center;font-size:calc(15*var(--u));color:var(--body)}
+.leaflet-tooltip.pin{background:var(--ink);color:var(--bone);border:0;border-radius:0;box-shadow:none;padding:calc(5*var(--u)) calc(9*var(--u));font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:900;font-size:calc(12*var(--u));letter-spacing:.1em;text-transform:uppercase}
+.leaflet-tooltip.pin::before{display:none}
+.find .social-row{margin-top:calc(18*var(--u))}
+/* text style C: small labels and thin lines, at the bottom */
+.info{margin-top:calc(40*var(--u));border-top:1px solid var(--line)}
+.info div{display:grid;gap:calc(6*var(--u));padding:calc(15*var(--u)) 0;border-bottom:1px solid var(--line)}
+.info dt{font-size:calc(12*var(--u));font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--camel-dk)}
+.info dd{font-size:calc(18*var(--u));line-height:1.45;color:var(--ink)}
 .info dd a{text-decoration:underline;text-underline-offset:3px}
-.map-link{display:block;width:max-content;margin-top:calc(26*var(--u));font-weight:700;font-size:calc(15*var(--u));letter-spacing:.04em;color:var(--ink);border-bottom:1px solid var(--camel);padding-bottom:calc(3*var(--u))}
 .find .btn{margin-top:calc(36*var(--u))}
 
-.foot{display:flex;flex-wrap:wrap;row-gap:calc(12*var(--u));justify-content:space-between;gap:calc(20*var(--u));padding:calc(28*var(--u)) calc(46*var(--u));background:var(--dark);color:var(--cream);font-size:calc(14*var(--u));letter-spacing:.04em}
-.foot a{text-decoration:underline;text-underline-offset:3px}
+/* footer */
+.foot{background:var(--dark);color:var(--cream);padding:calc(90*var(--u)) var(--padx) calc(44*var(--u))}
+.foot-name{font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:900;text-transform:uppercase;font-size:calc(44*var(--u));line-height:1;letter-spacing:.02em;margin-bottom:calc(30*var(--u))}
+.foot .social-row{margin-bottom:calc(52*var(--u))}
+.foot-copy{font-size:calc(13*var(--u));letter-spacing:.04em;color:var(--soft)}
 
 @media (max-width:1023px){
   .story{grid-template-columns:1fr 1fr;gap:calc(56*var(--u));padding-top:calc(170*var(--u))}
@@ -178,19 +192,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .services{padding-top:calc(90*var(--u))}
   .svc-grid{grid-template-columns:repeat(2,1fr);gap:calc(18*var(--u)) calc(16*var(--u))}
   .card h3{font-size:calc(24*var(--u))}
-  .card p{font-size:calc(17*var(--u))}
+  .card p{font-size:calc(16*var(--u))}
   .sec-head .h{font-size:calc(54*var(--u))}
-  .price-grid{gap:calc(48*var(--u)) calc(48*var(--u))}
   .find{grid-template-columns:1fr 1fr;gap:calc(48*var(--u))}
 }
 @media (max-width:767px){
-  .nav{padding:calc(22*var(--u)) calc(20*var(--u));gap:calc(22*var(--u))}
   .burger{width:calc(28*var(--u));height:calc(19*var(--u))}
-  .menu-open .burger i:nth-child(1){transform:translateY(calc(8.5*var(--u))) rotate(45deg)}
-  .menu-open .burger i:nth-child(3){transform:translateY(calc(-8.5*var(--u))) rotate(-45deg)}
   .nav-book{font-size:calc(13*var(--u))}
   .mark{font-size:calc(13*var(--u));letter-spacing:.1em}
-  .menu a{font-size:calc(52*var(--u))}
+  .drawer-nav a{font-size:calc(26*var(--u));padding:calc(15*var(--u)) 0}
   .brand{font-size:calc(52*var(--u))}
   .kicker{font-size:calc(13*var(--u))}
   .ready{font-size:calc(46*var(--u))}
@@ -203,7 +213,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .story{grid-template-columns:1fr;gap:calc(36*var(--u));padding:calc(110*var(--u)) calc(20*var(--u)) 0}
   .label{font-size:calc(28*var(--u))}
   .story .h{font-size:calc(38*var(--u));margin:calc(22*var(--u)) 0 calc(24*var(--u))}
-  .body{font-size:calc(17*var(--u));max-width:none}
+  .lead{font-size:calc(25*var(--u));max-width:none}
+  .text{font-size:calc(16*var(--u));max-width:none}
   .story .btn{margin-top:calc(28*var(--u))}
   .services{padding:calc(70*var(--u)) calc(20*var(--u)) 0}
   .svc-grid{grid-template-columns:1fr;gap:calc(14*var(--u))}
@@ -212,14 +223,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .card p{font-size:calc(16*var(--u))}
   .sec-head{flex-direction:column;align-items:flex-start;margin-bottom:calc(32*var(--u))}
   .sec-head .h{font-size:calc(40*var(--u));white-space:normal}
-  .prices{padding:calc(70*var(--u)) calc(20*var(--u)) calc(90*var(--u))}
-  .price-grid{grid-template-columns:1fr;gap:calc(44*var(--u))}
-  .pricelist li{font-size:calc(17*var(--u))}
-  .price-note{font-size:calc(16*var(--u));margin-top:calc(44*var(--u))}
   .find{grid-template-columns:1fr;gap:calc(36*var(--u));padding:0 calc(20*var(--u)) calc(90*var(--u))}
   .find .h{font-size:calc(44*var(--u))}
-  .info div{grid-template-columns:1fr;gap:calc(4*var(--u));font-size:calc(17*var(--u))}
-  .foot{padding:calc(24*var(--u)) calc(20*var(--u))}
+  .find .lead{font-size:calc(25*var(--u))}
+  .map{height:calc(300*var(--u))}
+  .info div{padding:calc(13*var(--u)) 0}
+  .info dt{font-size:calc(11.3*var(--u))}
+  .info dd{font-size:calc(17.8*var(--u))}
+  .foot{padding:calc(70*var(--u)) calc(20*var(--u)) calc(40*var(--u))}
+  .foot-name{font-size:calc(38*var(--u))}
   .all-prices{padding:calc(20*var(--u)) calc(20*var(--u)) calc(90*var(--u))}
 }
 @media (prefers-reduced-motion:reduce){.cue svg{animation:none}}
@@ -228,13 +240,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <body>
 
 <header class="nav wide" id="nav">
-  <button class="burger ld" id="burger" aria-label="Öppna meny" aria-expanded="false"><i></i><i></i><i></i></button>
+  <button class="burger" id="burger" type="button" aria-label="Öppna meny" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
   <a class="nav-book ld d1" data-book>Boka tid</a>
   <a class="mark" id="mark" href="#top" data-go>Soheilas</a>
 </header>
-<div class="menu wide" id="menu" aria-hidden="true">
-  <nav><a href="#story" data-go>Om oss</a><a href="#services" data-go>Tjänster</a><a href="priser.html">Priser</a><a href="#find" data-go>Hitta oss</a></nav>
-</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Meny" aria-hidden="true">
+  <button class="drawer-x" id="drawerX" type="button" aria-label="Stäng meny"><i></i><i></i></button>
+  <nav class="drawer-nav">
+    <a href="#story" data-go>Om oss</a>
+    <a href="#services" data-go>Tjänster</a>
+    <a href="priser.html">Priser</a>
+    <a href="#find" data-go>Hitta oss</a>
+    <a href="#oppettider" data-go>Öppettider</a>
+  </nav>
+  <div class="social-row drawer-social">
+    <a class="social light" href="https://www.instagram.com/atsoheilasab/" target="_blank" rel="noopener" data-social="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a class="social light" href="https://www.facebook.com/SoheilaBringander/" target="_blank" rel="noopener" data-social="facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a>
+  </div>
+</aside>
 
 <div class="hero-track" id="top">
   <div class="stage" id="stage">
@@ -267,7 +292,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div>
       <p class="label rv">Om oss</p>
       <h2 class="h rv" style="--d:.08s">Det självklara valet i Kalmar.</h2>
-      <p class="body rv" style="--d:.16s">Vårt mål och vision är att vara det självklara valet av frisörsalong i Kalmar när ni gjort ert val att klippa er hos oss. Vi erbjuder allt inom hår: herrklippning, damklippning, barnklippning, färgning, hårförlängning och make up.</p>
+      <p class="lead rv" style="--d:.14s">Vårt mål och vision är att vara det självklara valet av frisörsalong i Kalmar när ni gjort ert val att klippa er hos oss.</p>
+      <p class="text rv" style="--d:.18s">Vi erbjuder allt inom hår: herrklippning, damklippning, barnklippning, färgning, hårförlängning och make up.</p>
       <a class="btn ink rv" style="--d:.24s" data-book>Boka tid</a>
     </div>
     <div class="story-card rv" style="--d:.1s"><img src="salon.jpg" alt="Salongen med spegellampor, glasväggar och svarta frisörstolar" loading="lazy"></div>
@@ -276,97 +302,149 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <section class="services" id="services">
     <div class="sec-head"><h2 class="h rv">Tjänster</h2></div>
     <div class="svc-grid">
-      <article class="card"><span class="num">01</span><h3>Herrklippning</h3><p>Klippning för herr, skäggklippning och puts av skägg.</p><p class="from">Från 550 kr</p><a class="more" data-book>Boka tid →</a></article>
-      <article class="card"><span class="num">02</span><h3>Damklippning</h3><p>Klippning för dam, även lång och tjockt hår.</p><p class="from">Från 600 kr</p><a class="more" data-book>Boka tid →</a></article>
-      <article class="card"><span class="num">03</span><h3>Barnklippning</h3><p>Klippning för barn från 1 års ålder.</p><p class="from">Från 400 kr</p><a class="more" data-book>Boka tid →</a></article>
-      <article class="card"><span class="num">04</span><h3>Färgning</h3><p>Hårfärgning, slingor och utväxtfärgning, med eller utan klippning.</p><p class="from">Från 1 750 kr</p><a class="more" data-book>Boka tid →</a></article>
-      <article class="card"><span class="num">05</span><h3>Hårförlängning</h3><p>Hårförlängning. Du kan boka en konsultation först.</p><p class="from">Från 500 kr</p><a class="more" data-book>Boka tid →</a></article>
-      <article class="card"><span class="num">06</span><h3>Make up</h3><p>Dagsmakeup, kvällsmakeup och brudmakeup.</p><p class="from">Från 600 kr</p><a class="more" data-book>Boka tid →</a></article>
+      <article class="card"><span class="num">01</span><h3>Herrklippning</h3><p>Klippning för herr, skäggklippning och puts av skägg.</p><p class="from">Från 550 kr</p><a class="more" href="priser.html#herrklippning">Boka tid →</a></article>
+      <article class="card"><span class="num">02</span><h3>Damklippning</h3><p>Klippning för dam, även lång och tjockt hår.</p><p class="from">Från 600 kr</p><a class="more" href="priser.html#damklippning">Boka tid →</a></article>
+      <article class="card"><span class="num">03</span><h3>Barnklippning</h3><p>Klippning för barn från 1 års ålder.</p><p class="from">Från 400 kr</p><a class="more" href="priser.html#barnklippning">Boka tid →</a></article>
+      <article class="card"><span class="num">04</span><h3>Färgning</h3><p>Hårfärgning, slingor och utväxtfärgning, med eller utan klippning.</p><p class="from">Från 1 750 kr</p><a class="more" href="priser.html#harfargning">Boka tid →</a></article>
+      <article class="card"><span class="num">05</span><h3>Hårförlängning</h3><p>Hårförlängning. Du kan boka en konsultation först.</p><p class="from">Från 500 kr</p><a class="more" href="priser.html#harforlangning">Boka tid →</a></article>
+      <article class="card"><span class="num">06</span><h3>Make up</h3><p>Dagsmakeup, kvällsmakeup och brudmakeup.</p><p class="from">Från 600 kr</p><a class="more" href="priser.html#make-up">Boka tid →</a></article>
     </div>
   </section>
 
-  <div class="all-prices"><a class="btn ink" href="priser.html">Se alla priser</a></div>
+  <div class="all-prices"><a class="btn ink" href="priser.html">Se Alla Priser &amp; Behandlingar</a></div>
 
   <section class="find" id="find">
     <div class="find-img rv"><img src="storefront.jpg" alt="Soheilas entré i The Box, Hansa City, Kalmar" loading="lazy"></div>
-    <div>
+    <div class="find-text">
       <p class="label rv">Hitta oss</p>
-      <h2 class="h rv" style="--d:.08s">The Box, Hansa City.</h2>
-      <p class="body rv" style="--d:.16s">Vi finns inne i köpcentret The Box i Hansa City, Kalmar.</p>
-      <dl class="info rv" style="--d:.2s">
+      <h2 class="h rv" style="--d:.08s">Hitta hit.</h2>
+      <p class="lead rv" style="--d:.14s">Vi finns inne i köpcentret. Hitta fram med kartan nedan.</p>
+      <div class="map rv" id="map" role="region" aria-label="Karta över The Box, Hansa City" style="--d:.18s"><p class="map-note" id="mapNote">Laddar kartan …</p></div>
+      <div class="social-row rv" style="--d:.2s">
+        <a class="social" href="https://www.instagram.com/atsoheilasab/" target="_blank" rel="noopener" data-social="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        <a class="social" href="https://www.facebook.com/SoheilaBringander/" target="_blank" rel="noopener" data-social="facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a>
+      </div>
+      <dl class="info rv" id="oppettider" style="--d:.22s">
         <div><dt>Adress</dt><dd>The Box, Hansa City, Kalmar</dd></div>
-        <div><dt>Telefon</dt><dd><a href="tel:+4648029888">0480-29888</a></dd></div>
+        <div><dt>Telefon</dt><dd><a href="tel:+4648029888">0480-298 88</a></dd></div>
         <div><dt>Öppettider</dt><dd>Mån–fre 10:00–19:00<br>Lör–sön 10:00–17:00</dd></div>
       </dl>
-      <a class="map-link rv" href="https://www.google.com/maps/search/?api=1&amp;query=The+Box+Hansa+City+Kalmar" target="_blank" rel="noopener">Visa på karta</a>
       <a class="btn ink rv" style="--d:.26s" data-book>Boka tid</a>
     </div>
   </section>
 </main>
 
-<footer class="foot"><span>Soheilas</span><span>© 2026 · The Box, Hansa City, Kalmar</span><span class="social">Följ oss: <a href="https://www.instagram.com/atsoheilasab?avpt=dDBzZzBxeXNmODBn" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/share/1Dd1vF49Xy/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a></span></footer>
+<footer class="foot">
+  <p class="foot-name">Soheilas</p>
+  <div class="social-row">
+    <a class="social light" href="https://www.instagram.com/atsoheilasab/" target="_blank" rel="noopener" data-social="instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a class="social light" href="https://www.facebook.com/SoheilaBringander/" target="_blank" rel="noopener" data-social="facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a>
+  </div>
+  <p class="foot-copy">© <span id="year">2027</span> Soheilas</p>
+</footer>
 
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-// Every "Boka tid" button on this page opens the price list, where each service has its own booking button.
-const PRICE_PAGE = 'priser.html';
-
 const $ = id => document.getElementById(id);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = t => t * t * (3 - 2 * t);
 const eo3 = t => 1 - Math.pow(1 - t, 3);
 const html = document.documentElement, body = document.body;
 const isMobile = () => innerWidth < 768;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.scrollTo(0, 0);
-document.querySelectorAll('[data-book]').forEach(a => { a.href = PRICE_PAGE; });
 
+// Every "Boka tid" button goes to the price list, where each treatment has its own booking button.
+const PRICE_PAGE = 'priser.html';
+document.querySelectorAll('[data-book]').forEach(a => { a.href = PRICE_PAGE; });
+$('year').textContent = new Date().getFullYear();
+
+// ----- social links: on an iPhone or Android the app opens if it is installed, otherwise the website -----
+const SOCIAL = {
+  instagram: {
+    web: 'https://www.instagram.com/atsoheilasab/',
+    ios: 'instagram://user?username=atsoheilasab',
+    android: 'intent://www.instagram.com/atsoheilasab/#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=' + encodeURIComponent('https://www.instagram.com/atsoheilasab/') + ';end',
+  },
+  facebook: {
+    web: 'https://www.facebook.com/SoheilaBringander/',
+    ios: 'fb://facewebmodal/f?href=' + encodeURIComponent('https://www.facebook.com/SoheilaBringander/'),
+    android: 'intent://www.facebook.com/SoheilaBringander/#Intent;scheme=https;package=com.facebook.katana;S.browser_fallback_url=' + encodeURIComponent('https://www.facebook.com/SoheilaBringander/') + ';end',
+  },
+};
+const UA = navigator.userAgent;
+const IS_ANDROID = /Android/i.test(UA);
+const IS_IOS = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+document.querySelectorAll('[data-social]').forEach(a => a.addEventListener('click', e => {
+  const s = SOCIAL[a.dataset.social];
+  if (IS_ANDROID) { e.preventDefault(); location.href = s.android; return; }
+  if (!IS_IOS) return;                          // on a computer the link opens the website in a new tab
+  e.preventDefault();
+  let leftPage = false;
+  const watch = () => { if (document.hidden) leftPage = true; };
+  document.addEventListener('visibilitychange', watch);
+  const frame = document.createElement('iframe');
+  frame.style.display = 'none';
+  frame.src = s.ios;
+  document.body.appendChild(frame);
+  setTimeout(() => {
+    document.removeEventListener('visibilitychange', watch);
+    frame.remove();
+    if (!leftPage) location.href = s.web;       // the app did not open: go to the website
+  }, 1200);
+}));
+
+// ----- side menu -----
+const nav = $('nav'), drawer = $('drawer');
+function setMenu(on) {
+  body.classList.toggle('menu-open', on);
+  drawer.setAttribute('aria-hidden', String(!on));
+  $('burger').setAttribute('aria-expanded', String(on));
+  (on ? $('drawerX') : $('burger')).focus({ preventScroll: true });
+}
+$('burger').addEventListener('click', () => setMenu(true));
+$('drawerX').addEventListener('click', () => setMenu(false));
+$('scrim').addEventListener('click', () => setMenu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && body.classList.contains('menu-open')) setMenu(false); });
+
+// links that move within this page
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  if (body.classList.contains('menu-open')) setMenu(false);
+  const hash = a.getAttribute('href');
+  const el = hash === '#top' ? null : document.querySelector(hash);
+  const y = el ? docTop(el) - nav.offsetHeight : 0;
+  window.scrollTo({ top: Math.max(0, y), behavior: REDUCED ? 'auto' : 'smooth' });
+}));
+
+// ----- the walk: three stops (street, salon, chair), one screen of scrolling apart -----
 const heroTrack = $('top'), stage = $('stage'), stillsEl = $('stills');
 const stills = [...document.querySelectorAll('.still')];
-const stop1 = $('stop1'), stop2 = $('stop2'), cue = $('cue'), mark = $('mark'), nav = $('nav'), sheet = $('sheet');
+const stop1 = $('stop1'), stop2 = $('stop2'), cue = $('cue'), mark = $('mark'), sheet = $('sheet');
 const cards = [...document.querySelectorAll('.card')];
-let VH = innerHeight, WALK = 1, HOLD = 0, storyTop = 0, cardTops = [];
+let VH = innerHeight, storyTop = 0, cardTops = [];
+let animating = false;     // a step is gliding
+let touch = null;          // the finger movement in progress
+let settleTimer = 0;
 
 // offsetTop chain: not affected by the transforms used for the reveals
 function docTop(el) { let t = 0; for (let n = el; n; n = n.offsetParent) t += n.offsetTop; return t; }
+
 function layout() {
   VH = innerHeight;
   html.style.setProperty('--vh', VH + 'px');
-  WALK = Math.round(VH * 2);   // scroll distance of the walk: street, salon, chair
-  HOLD = Math.round(VH * .35);   // pause at the chair
-  heroTrack.style.height = (WALK + HOLD + 2 * VH) + 'px';
+  heroTrack.style.height = (3 * VH) + 'px';   // stops at 0, VH and 2VH; the stage stays pinned through them
   storyTop = docTop(sheet);
   cardTops = cards.map(el => ({ el, top: docTop(el) }));
+  render();
 }
 
-const lenis = window.Lenis ? new Lenis({ lerp: .1, wheelMultiplier: 1, smoothWheel: true, autoRaf: false }) : null;
-function targetY(hash) {
-  if (hash === '#top') return 0;
-  const el = document.querySelector(hash);
-  return el ? docTop(el) - (isMobile() ? 60 : 0) : 0;
-}
-function toggleMenu(on) {
-  body.classList.toggle('menu-open', on);
-  $('menu').setAttribute('aria-hidden', String(!on));
-  $('burger').setAttribute('aria-expanded', String(on));
-  $('burger').setAttribute('aria-label', on ? 'Stäng meny' : 'Öppna meny');
-  if (lenis) { if (on) lenis.stop(); else lenis.start(); }
-}
-$('burger').addEventListener('click', () => toggleMenu(!body.classList.contains('menu-open')));
-addEventListener('keydown', e => { if (e.key === 'Escape' && body.classList.contains('menu-open')) toggleMenu(false); });
-document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => {
-  e.preventDefault();
-  const y = targetY(a.getAttribute('href'));
-  if (body.classList.contains('menu-open')) toggleMenu(false);
-  if (lenis) lenis.scrollTo(y, { duration: 2, easing: t => 1 - Math.pow(1 - t, 4) });
-  else window.scrollTo({ top: y, behavior: 'smooth' });
-}));
-
-// scroll position -> the walk: street, then salon, then chair
-function render(y, realY) {
-  const p = clamp(y / WALK);                // 0 on the street, 1 at the chair
-  const a = smooth(clamp(p / .5));          // street -> salon
-  const b = smooth(clamp((p - .5) / .5));   // salon -> chair
+// scroll position -> the picture: street, then salon, then chair
+function render() {
+  const y = scrollY, H = 2 * VH;
+  const p = clamp(y / H);                    // 0 on the street, 1 at the chair
+  const a = smooth(clamp(p / .5));           // street -> salon
+  const b = smooth(clamp((p - .5) / .5));    // salon -> chair
   stills[0].style.opacity = (1 - a).toFixed(3);
   stills[1].style.opacity = (a * (1 - b)).toFixed(3);
   stills[2].style.opacity = b.toFixed(3);
@@ -375,19 +453,154 @@ function render(y, realY) {
   stop2.style.opacity = (clamp((p - .2) / .12) * (1 - clamp((p - .5) / .1))).toFixed(3);
   cue.style.opacity = (1 - clamp(p / .06)).toFixed(3);
   cue.style.visibility = p > .06 ? 'hidden' : '';
-  stage.classList.toggle('at-chair', p >= .995 && y < WALK + HOLD + VH);
+  stage.classList.toggle('at-chair', y >= H - 2);
 
-  const sheetTop = storyTop - realY;            // nav goes dark over the light sheet
+  const sheetTop = storyTop - y;             // the nav goes dark over the light sheet
   nav.classList.toggle('light', sheetTop < 40);
-  mark.style.opacity = sheetTop < 40 ? 1 : clamp((p - .1) / .1).toFixed(3);
+  const markOn = sheetTop < 40 ? 1 : clamp((p - .1) / .1);
+  mark.style.opacity = markOn.toFixed(3);
+  mark.style.visibility = markOn < .05 ? 'hidden' : '';   // a hidden logo must not catch taps
 
   cardTops.forEach((c, i) => {
-    const ct = c.top - realY;
+    const ct = c.top - y;
     const stagger = isMobile() ? (i % 2) * .08 : (i % 3) * .07;
     const q = eo3(clamp((VH - ct) / (VH * .6) - stagger));
     c.el.style.transform = 'translate3d(0,' + ((1 - q) * 120).toFixed(1) + 'px,0)';
   });
 }
+
+// Glide to a scroll position in about 0.85 s: one step of the walk, or settling on a stop
+function glideTo(y) {
+  const y0 = scrollY, dist = y - y0, dur = REDUCED ? 0 : 850, t0 = performance.now();
+  const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  animating = true;
+  const frame = now => {
+    const t = dur ? Math.min(1, (now - t0) / dur) : 1;
+    window.scrollTo(0, y0 + dist * ease(t));
+    if (t < 1) requestAnimationFrame(frame); else animating = false;
+  };
+  requestAnimationFrame(frame);
+}
+
+// One step forward (dir +1) or back (dir -1) to the next stop
+function stepBy(dir) {
+  const pos = scrollY / VH;                  // 0, 1 or 2 when standing at a stop
+  const target = dir > 0 ? Math.floor(pos + .01) + 1 : Math.ceil(pos - .01) - 1;
+  if (target >= 0 && target <= 2) glideTo(target * VH);
+}
+
+// Does a movement in this direction belong to the walk, or to normal scrolling?
+function walks(dir) {
+  const pos = scrollY / VH;
+  if (pos > 2.01) return false;              // already in the sheet: scroll normally
+  if (dir > 0 && pos > 1.99) return false;   // at the chair, moving on scrolls into the sheet
+  return true;
+}
+
+// After a native scroll stops between stops (e.g. coming back up from the sheet), snap to the nearest stop
+function settle() {
+  if (animating || touch || body.classList.contains('menu-open')) return;
+  const pos = scrollY / VH, n = Math.round(pos);
+  if (pos <= 2 && Math.abs(pos - n) > .002) glideTo(n * VH);
+}
+
+let ticking = false;
+addEventListener('scroll', () => {
+  if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; render(); }); }
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(settle, 160);
+}, { passive: true });
+
+// One finger movement = one step. A finger moving up goes forward, down goes back.
+addEventListener('touchstart', e => {
+  touch = e.touches.length === 1 ? { y: e.touches[0].clientY, mode: null } : null;
+}, { passive: true });
+addEventListener('touchmove', e => {
+  if (body.classList.contains('menu-open')) { e.preventDefault(); return; }
+  if (!touch || e.touches.length !== 1) return;
+  if (!touch.mode) {
+    const dy = touch.y - e.touches[0].clientY;            // more than 0 when the finger moves up
+    if (Math.abs(dy) < 4) return;
+    const dir = dy > 0 ? 1 : -1;
+    touch.mode = walks(dir) ? 'walk' : 'scroll';
+    if (touch.mode === 'walk' && !animating) stepBy(dir);
+  }
+  if (touch.mode === 'walk') e.preventDefault();
+}, { passive: false });
+addEventListener('touchend', () => { touch = null; }, { passive: true });
+addEventListener('touchcancel', () => { touch = null; }, { passive: true });
+
+// One wheel or trackpad gesture = one step. The gesture counts as over after 240 ms without wheel events.
+let wheelMode = null, wheelTimer = 0;
+addEventListener('wheel', e => {
+  if (body.classList.contains('menu-open')) { e.preventDefault(); return; }
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => { wheelMode = null; }, 240);
+  if (!wheelMode) {
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;      // sideways: leave it alone
+    const dir = e.deltaY > 0 ? 1 : -1;
+    wheelMode = walks(dir) ? 'walk' : 'scroll';
+    if (wheelMode === 'walk' && !animating) stepBy(dir);
+  }
+  if (wheelMode === 'walk') e.preventDefault();
+}, { passive: false });
+
+// keyboard: arrow and page keys take one step of the walk, like a swipe or a wheel turn
+addEventListener('keydown', e => {
+  const dir = (e.key === 'ArrowDown' || e.key === 'PageDown') ? 1 : (e.key === 'ArrowUp' || e.key === 'PageUp') ? -1 : 0;
+  if (!dir || body.classList.contains('menu-open') || !walks(dir)) return;
+  e.preventDefault();
+  if (!animating) stepBy(dir);
+});
+
+// small address-bar changes on phones are ignored; a turn of the phone or a wider window re-lays the walk
+let lastW = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === lastW && Math.abs(innerHeight - VH) < 120) return;
+  const pos = scrollY / VH, onStop = pos <= 2.01 && Math.abs(pos - Math.round(pos)) < .01;
+  lastW = innerWidth;
+  layout();
+  if (onStop) window.scrollTo(0, Math.round(pos) * VH);
+});
+
+// ----- the map: loaded when the section comes close. Light tiles, no cookies, no tracking code from us. -----
+const mapEl = $('map');
+const MAP_CENTER = [56.6870275, 16.3199403];   // The Box, Hansa City
+function loadLeaflet() {
+  return new Promise((resolve, reject) => {
+    if (window.L) return resolve(window.L);
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+    document.head.appendChild(css);
+    const js = document.createElement('script');
+    js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    js.onload = () => resolve(window.L);
+    js.onerror = () => reject(new Error('leaflet'));
+    document.head.appendChild(js);
+  });
+}
+function showMap() {
+  loadLeaflet().then(L => {
+    mapEl.innerHTML = '';
+    // on a phone one finger scrolls the page, and two fingers move and zoom the map
+    const map = L.map(mapEl, { center: MAP_CENTER, zoom: 16, scrollWheelZoom: false, dragging: !L.Browser.mobile });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd', maxZoom: 19, detectRetina: true,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>',
+    }).addTo(map);
+    L.circleMarker(MAP_CENTER, { radius: 9, color: '#1E1A16', weight: 2, fillColor: '#B8966A', fillOpacity: 1 })
+      .addTo(map)
+      .bindTooltip('Soheilas', { permanent: true, direction: 'top', offset: [0, -12], className: 'pin' });
+  }).catch(() => {
+    const note = $('mapNote');
+    if (note) note.textContent = 'Kartan kunde inte laddas just nu.';
+  });
+}
+const mapIO = new IntersectionObserver(es => {
+  if (es[0].isIntersecting) { mapIO.disconnect(); showMap(); }
+}, { rootMargin: '300px 0px' });
+mapIO.observe(mapEl);
 
 // reveal on scroll
 const io = new IntersectionObserver(es => es.forEach(e => {
@@ -395,32 +608,11 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .2, rootMargin: '0px 0px -6% 0px' });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-let lastW = innerWidth;
-addEventListener('resize', () => {
-  if (innerWidth !== lastW || Math.abs(innerHeight - VH) > 120) { lastW = innerWidth; layout(); }
-});
-// The walk follows the finger a moment later, and never moves faster than WALK per 1.5 s,
-// so a fast swipe glides through the three photos instead of flying past them.
-let shownY = null, lastFrame = 0;
-function frame(now) {
-  if (lenis) lenis.raf(now);
-  const target = lenis ? lenis.scroll : window.scrollY;
-  if (shownY === null) shownY = target;
-  const dt = Math.min(50, now - lastFrame) || 16;     // ms since last frame; same speed on 60 Hz and 120 Hz screens
-  lastFrame = now;
-  const follow = 1 - Math.pow(1 - .14, dt / 16.7);    // share of the gap closed this frame
-  const maxStep = WALK / 1500 * dt;                   // the most the walk may move this frame
-  shownY += Math.max(-maxStep, Math.min(maxStep, (target - shownY) * follow));
-  if (Math.abs(target - shownY) < .5) shownY = target;
-  render(shownY, target);
-  requestAnimationFrame(frame);
-}
 layout();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
 // decode the three photos before they are first shown, so the fade doesn't hitch
 stills.forEach(img => { if (img.decode) img.decode().catch(() => {}); });
 setTimeout(() => body.classList.add('loaded'), 1200);
-requestAnimationFrame(frame);
 </script>
 </body>
 </html>
